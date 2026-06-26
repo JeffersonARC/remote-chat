@@ -1,25 +1,30 @@
-app = "w5gad_chat"
-primary_region = "dfw"
+# fly.toml app configuration file generated for w5gad-chat on 2026-06-26T20:29:17Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'w5gad-chat'
+primary_region = 'dfw'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  MEMOS_PORT = "5230"
+  MEMOS_PORT = '5230'
+
+[[mounts]]
+  source = 'memos_data'
+  destination = '/var/opt/memos'
 
 [http_service]
-  internal_port = 5230
+  internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
-  processes = ["app"]
+  processes = ['app']
 
 [[vm]]
-  cpu_kind = "shared"
+  cpu_kind = 'shared'
   cpus = 1
   memory_mb = 512
-
-[mounts]
-  source = "memos_data"
-  destination = "/var/opt/memos"
