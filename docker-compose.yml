@@ -1,0 +1,10 @@
+services:
+  memos:
+    image: neosmemo/memos:stable
+    container_name: memos
+    restart: unless-stopped
+    init: true
+    ports:
+      - "100.70.109.68:5230:5230"
+    volumes:
+      - /home/brownell/.memos:/var/opt/memos

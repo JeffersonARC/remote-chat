@@ -1,0 +1,1 @@
+docker run -it -p 5230:5230 -v "$(pwd)/memos-data:/var/opt/memos" --name memos-fly-test memos-fly-test
